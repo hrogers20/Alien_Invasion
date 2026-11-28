@@ -2,6 +2,7 @@ import sys
 import pygame
 from ship import Ship
 from bullet import Bullet
+from alien import Alien
 
 
 if __name__ == '__main__':
@@ -12,11 +13,21 @@ if __name__ == '__main__':
     bg_color = (230, 230, 230)
     ship = Ship(screen)
     bullets = pygame.sprite.Group()
+    aliens = pygame.sprite.Group()
+
+    for row in range(3):
+        for i in range(10):
+            alien = Alien(screen)
+            alien.rect.x = 50 + i * 100
+            alien.rect.y = 50 + row * 80
+            aliens.add(alien)
 
     while True:
         screen.fill(bg_color)
         ship.update()
         ship.draw_ship()
+        for alien in aliens:
+            alien.draw_alien()
         bullets.update()
 
         for bullet in bullets.copy():
