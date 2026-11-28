@@ -4,14 +4,16 @@ from ship import Ship
 from bullet import Bullet
 from alien import Alien
 from game_stats import GameStats
+from settings import Settings
 
 
 if __name__ == '__main__':
     pygame.init()
+    settings = Settings()
     laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
-    screen = pygame.display.set_mode((1200, 800))
+    screen = pygame.display.set_mode((settings.screen_width, settings.screen_height))
     pygame.display.set_caption("Alien Invasion")
-    bg_color = (230, 230, 230)
+    bg_color = settings.bg_color
     ship = Ship(screen)
     stats = GameStats()
     bullets = pygame.sprite.Group()
@@ -19,7 +21,7 @@ if __name__ == '__main__':
 
     for row in range(3):
         for i in range(10):
-            alien = Alien(screen)
+            alien = Alien(screen, settings)
             alien.rect.x = 50 + i * 100
             alien.rect.y = 50 + row * 80
             alien.x = float(alien.rect.x)
@@ -31,10 +33,10 @@ if __name__ == '__main__':
         ship.draw_ship()
         aliens.update()
         for alien in aliens:
-            if alien.rect.right >= 1200 or alien.rect.left <= 0:
+            if alien.rect.right >= settings.screen_width or alien.rect.left <= 0:
                 for a in aliens:
                     a.direction *= -1
-                    a.rect.y += 20
+                    a.rect.y += settings.fleet_drop_speed
                 break
 
         for alien in aliens:
@@ -47,7 +49,7 @@ if __name__ == '__main__':
 
             for row in range(3):
                 for i in range(10):
-                    alien = Alien(screen)
+                    alien = Alien(screen, settings)
                     alien.rect.x = 50 + i * 100
                     alien.rect.y = 50 + row * 80
                     alien.x = float(alien.rect.x)
@@ -55,7 +57,7 @@ if __name__ == '__main__':
         
         for alien in aliens:
             if (ship.rect.colliderect(alien.rect)
-                    or alien.rect.bottom >= 800):
+                    or alien.rect.bottom >= settings.screen_height):
                 stats.ships_left -= 1
                 print("Lives left:", stats.ships_left)
 
@@ -69,7 +71,7 @@ if __name__ == '__main__':
 
                 for row in range(3):
                     for i in range(10):
-                        alien = Alien(screen)
+                        alien = Alien(screen, settings)
                         alien.rect.x = 50 + i * 100
                         alien.rect.y = 50 + row * 80
                         alien.x = float(alien.rect.x)

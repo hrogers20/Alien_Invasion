@@ -1,9 +1,10 @@
 import pygame
 
 class Alien(pygame.sprite.Sprite):
-    def __init__(self, screen):
+    def __init__(self, screen, settings):
         super().__init__()
         self.screen = screen
+        self.settings = settings
         self.image = pygame.image.load("Assets/images/enemy_4.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (50, 50))
         self.rect = self.image.get_rect()
@@ -16,5 +17,5 @@ class Alien(pygame.sprite.Sprite):
         self.screen.blit(self.image, self.rect)
 
     def update(self):
-        self.x += 0.2 * self.direction
+        self.x += self.settings.alien_speed * self.direction
         self.rect.x = int(self.x)
