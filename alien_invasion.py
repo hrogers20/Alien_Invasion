@@ -39,6 +39,7 @@ if __name__ == '__main__':
             alien.draw_alien()
         
         bullets.update()
+        pygame.sprite.groupcollide(bullets, aliens, True, True)
 
         for bullet in bullets.copy():
             if bullet.rect.bottom < 0:
