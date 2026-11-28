@@ -19,10 +19,33 @@ def update_fleet(aliens, settings):
     aliens.update()
 
     for alien in aliens:
-        if alien.rect.right >= settings.screen_width or alien.rect.left <= 0:
+        if alien.check_edges():
             for a in aliens:
                 a.direction *= -1
                 a.rect.y += settings.fleet_drop_speed
+            break
+def check_bullet_alien_collisions(bullets, aliens, screen, settings):
+    pygame.sprite.groupcollide(bullets, aliens, True, True)
+
+    if len(aliens) == 0:
+        bullets.empty()
+        create_fleet(screen, settings, aliens)
+
+def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings):
+    for alien in aliens:
+        if (ship.rect.colliderect(alien.rect)
+                or alien.rect.bottom >= settings.screen_height):
+            stats.ships_left -= 1
+            print("Lives left:", stats.ships_left)
+
+            if stats.ships_left == 0:
+                pygame.quit()
+                sys.exit()
+
+            ship.rect.midbottom = screen.get_rect().midbottom
+            bullets.empty()
+            aliens.empty()
+            create_fleet(screen, settings, aliens)
             break
 
 if __name__ == '__main__':
@@ -50,29 +73,9 @@ if __name__ == '__main__':
             alien.draw_alien()
         
         bullets.update()
-        pygame.sprite.groupcollide(bullets, aliens, True, True)
-        if len(aliens) == 0:
-            bullets.empty()
-
-            create_fleet(screen, settings, aliens)
+        check_bullet_alien_collisions(bullets, aliens, screen, settings)
         
-        for alien in aliens:
-            if (ship.rect.colliderect(alien.rect)
-                    or alien.rect.bottom >= settings.screen_height):
-                stats.ships_left -= 1
-                print("Lives left:", stats.ships_left)
-
-                if stats.ships_left == 0:
-                    pygame.quit()
-                    sys.exit()
-
-                ship.rect.midbottom = screen.get_rect().midbottom
-                bullets.empty()
-                aliens.empty()
-
-                create_fleet(screen, settings, aliens)
-
-                break
+        check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings)
 
         for bullet in bullets.copy():
             if bullet.rect.bottom < 0:
@@ -93,10 +96,11 @@ if __name__ == '__main__':
                 if event.key == pygame.K_RIGHT:
                     ship.moving_right = True
                 elif event.key == pygame.K_LEFT:
-                    ship.moving_left = True 
+                    ship.moving_left = True
                 elif event.key == pygame.K_SPACE:
-                    bullets.add(Bullet(ship, screen, settings))
-                    laser_sound.play()
+                    if len(bullets) < settings.bullets_allowed:
+                        bullets.add(Bullet(ship, screen, settings))
+                        laser_sound.play()
 
 
 

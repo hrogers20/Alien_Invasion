@@ -19,3 +19,10 @@ class Alien(pygame.sprite.Sprite):
     def update(self):
         self.x += self.settings.alien_speed * self.direction
         self.rect.x = int(self.x)
+        
+    def check_edges(self):
+        if self.rect.right >= self.settings.screen_width:
+            return True
+        if self.rect.left <= 0:
+            return True
+        return False
