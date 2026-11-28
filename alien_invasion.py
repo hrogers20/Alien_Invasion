@@ -42,9 +42,20 @@ if __name__ == '__main__':
         
         bullets.update()
         pygame.sprite.groupcollide(bullets, aliens, True, True)
+        if len(aliens) == 0:
+            bullets.empty()
+
+            for row in range(3):
+                for i in range(10):
+                    alien = Alien(screen)
+                    alien.rect.x = 50 + i * 100
+                    alien.rect.y = 50 + row * 80
+                    alien.x = float(alien.rect.x)
+                    aliens.add(alien)
         
         for alien in aliens:
-            if ship.rect.colliderect(alien.rect):
+            if (ship.rect.colliderect(alien.rect)
+                    or alien.rect.bottom >= 800):
                 stats.ships_left -= 1
                 print("Lives left:", stats.ships_left)
 
