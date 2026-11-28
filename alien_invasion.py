@@ -15,14 +15,25 @@ def create_fleet(screen, settings, aliens):
             alien.rect.y = 50 + row * 80
             alien.x = float(alien.rect.x)
             aliens.add(alien)
+def update_fleet(aliens, settings):
+    aliens.update()
+
+    for alien in aliens:
+        if alien.rect.right >= settings.screen_width or alien.rect.left <= 0:
+            for a in aliens:
+                a.direction *= -1
+                a.rect.y += settings.fleet_drop_speed
+            break
+
 if __name__ == '__main__':
     pygame.init()
+    clock = pygame.time.Clock()
     settings = Settings()
     laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
     screen = pygame.display.set_mode((settings.screen_width, settings.screen_height))
     pygame.display.set_caption("Alien Invasion")
     bg_color = settings.bg_color
-    ship = Ship(screen)
+    ship = Ship(screen, settings)
     stats = GameStats()
     bullets = pygame.sprite.Group()
     aliens = pygame.sprite.Group()
@@ -33,13 +44,7 @@ if __name__ == '__main__':
         screen.fill(bg_color)
         ship.update()
         ship.draw_ship()
-        aliens.update()
-        for alien in aliens:
-            if alien.rect.right >= settings.screen_width or alien.rect.left <= 0:
-                for a in aliens:
-                    a.direction *= -1
-                    a.rect.y += settings.fleet_drop_speed
-                break
+        update_fleet(aliens, settings)
 
         for alien in aliens:
             alien.draw_alien()
@@ -78,6 +83,7 @@ if __name__ == '__main__':
             bullet.draw_bullet()
 
         pygame.display.flip()
+        clock.tick(60)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -89,7 +95,7 @@ if __name__ == '__main__':
                 elif event.key == pygame.K_LEFT:
                     ship.moving_left = True 
                 elif event.key == pygame.K_SPACE:
-                    bullets.add(Bullet(ship, screen))
+                    bullets.add(Bullet(ship, screen, settings))
                     laser_sound.play()
 
 
