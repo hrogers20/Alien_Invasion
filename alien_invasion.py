@@ -3,6 +3,7 @@ import pygame
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+from game_stats import GameStats
 
 
 if __name__ == '__main__':
@@ -12,6 +13,7 @@ if __name__ == '__main__':
     pygame.display.set_caption("Alien Invasion")
     bg_color = (230, 230, 230)
     ship = Ship(screen)
+    stats = GameStats()
     bullets = pygame.sprite.Group()
     aliens = pygame.sprite.Group()
 
@@ -40,6 +42,29 @@ if __name__ == '__main__':
         
         bullets.update()
         pygame.sprite.groupcollide(bullets, aliens, True, True)
+        
+        for alien in aliens:
+            if ship.rect.colliderect(alien.rect):
+                stats.ships_left -= 1
+                print("Lives left:", stats.ships_left)
+
+                if stats.ships_left == 0:
+                    pygame.quit()
+                    sys.exit()
+
+                ship.rect.midbottom = screen.get_rect().midbottom
+                bullets.empty()
+                aliens.empty()
+
+                for row in range(3):
+                    for i in range(10):
+                        alien = Alien(screen)
+                        alien.rect.x = 50 + i * 100
+                        alien.rect.y = 50 + row * 80
+                        alien.x = float(alien.rect.x)
+                        aliens.add(alien)
+
+                break
 
         for bullet in bullets.copy():
             if bullet.rect.bottom < 0:
