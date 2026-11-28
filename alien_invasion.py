@@ -20,14 +20,24 @@ if __name__ == '__main__':
             alien = Alien(screen)
             alien.rect.x = 50 + i * 100
             alien.rect.y = 50 + row * 80
+            alien.x = float(alien.rect.x)
             aliens.add(alien)
 
     while True:
         screen.fill(bg_color)
         ship.update()
         ship.draw_ship()
+        aliens.update()
+        for alien in aliens:
+            if alien.rect.right >= 1200 or alien.rect.left <= 0:
+                for a in aliens:
+                    a.direction *= -1
+                    a.rect.y += 20
+                break
+
         for alien in aliens:
             alien.draw_alien()
+        
         bullets.update()
 
         for bullet in bullets.copy():

@@ -10,6 +10,11 @@ class Alien(pygame.sprite.Sprite):
         self.rect.x = 50
         self.rect.y = 50
         self.x = float(self.rect.x)
+        self.direction = 1
 
     def draw_alien(self):
         self.screen.blit(self.image, self.rect)
+
+    def update(self):
+        self.x += 0.2 * self.direction
+        self.rect.x = int(self.x)
