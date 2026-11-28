@@ -7,6 +7,14 @@ from game_stats import GameStats
 from settings import Settings
 
 
+def create_fleet(screen, settings, aliens):
+    for row in range(3):
+        for i in range(10):
+            alien = Alien(screen, settings)
+            alien.rect.x = 50 + i * 100
+            alien.rect.y = 50 + row * 80
+            alien.x = float(alien.rect.x)
+            aliens.add(alien)
 if __name__ == '__main__':
     pygame.init()
     settings = Settings()
@@ -19,13 +27,7 @@ if __name__ == '__main__':
     bullets = pygame.sprite.Group()
     aliens = pygame.sprite.Group()
 
-    for row in range(3):
-        for i in range(10):
-            alien = Alien(screen, settings)
-            alien.rect.x = 50 + i * 100
-            alien.rect.y = 50 + row * 80
-            alien.x = float(alien.rect.x)
-            aliens.add(alien)
+    create_fleet(screen, settings, aliens)
 
     while True:
         screen.fill(bg_color)
@@ -47,13 +49,7 @@ if __name__ == '__main__':
         if len(aliens) == 0:
             bullets.empty()
 
-            for row in range(3):
-                for i in range(10):
-                    alien = Alien(screen, settings)
-                    alien.rect.x = 50 + i * 100
-                    alien.rect.y = 50 + row * 80
-                    alien.x = float(alien.rect.x)
-                    aliens.add(alien)
+            create_fleet(screen, settings, aliens)
         
         for alien in aliens:
             if (ship.rect.colliderect(alien.rect)
@@ -69,13 +65,7 @@ if __name__ == '__main__':
                 bullets.empty()
                 aliens.empty()
 
-                for row in range(3):
-                    for i in range(10):
-                        alien = Alien(screen, settings)
-                        alien.rect.x = 50 + i * 100
-                        alien.rect.y = 50 + row * 80
-                        alien.x = float(alien.rect.x)
-                        aliens.add(alien)
+                create_fleet(screen, settings, aliens)
 
                 break
 
