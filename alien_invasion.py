@@ -3,35 +3,91 @@ import pygame
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+from alien_fleet import AlienFleet
 from game_stats import GameStats
 from settings import Settings
 
 
-def create_fleet(screen, settings, aliens):
-    for row in range(3):
-        for i in range(10):
-            alien = Alien(screen, settings)
-            alien.rect.x = 50 + i * 100
-            alien.rect.y = 50 + row * 80
-            alien.x = float(alien.rect.x)
-            aliens.add(alien)
-def update_fleet(aliens, settings):
-    aliens.update()
+class AlienInvasion:
+    def __init__(self):
+        pygame.init()
+        self.clock = pygame.time.Clock()
+        self.settings = Settings()
+        self.screen = pygame.display.set_mode(
+            (self.settings.screen_width, self.settings.screen_height)
+        )
+        pygame.display.set_caption("Alien Invasion")
+        self.ship = Ship(self.screen, self.settings)
+        self.bullets = pygame.sprite.Group()
+        self.fleet = AlienFleet(self.screen, self.settings)
+        self.aliens = self.fleet.aliens
+        self.stats = GameStats()
+        self.fleet.create_fleet()
+        self.laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
+    def run_game(self):
+        while True:
+            self._check_events()
+            self._update_game()
+            self._update_screen()
+            self.clock.tick(60)
 
-    for alien in aliens:
-        if alien.check_edges():
-            for a in aliens:
-                a.direction *= -1
-                a.rect.y += settings.fleet_drop_speed
-            break
-def check_bullet_alien_collisions(bullets, aliens, screen, settings):
+    def _check_events(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_RIGHT:
+                    self.ship.moving_right = True
+                elif event.key == pygame.K_LEFT:
+                    self.ship.moving_left = True
+                elif event.key == pygame.K_SPACE:
+                    if len(self.bullets) < self.settings.bullets_allowed:
+                        self.bullets.add(Bullet(self.ship, self.screen, self.settings))
+                        self.laser_sound.play()
+            elif event.type == pygame.KEYUP:
+                if event.key == pygame.K_RIGHT:
+                    self.ship.moving_right = False
+                elif event.key == pygame.K_LEFT:
+                    self.ship.moving_left = False
+    def _update_game(self):
+        self.ship.update()
+        self.fleet.update_fleet()
+        self.bullets.update()
+        check_bullet_alien_collisions(self.bullets, self.aliens, self.fleet)
+        check_ship_alien_collisions(
+            self.ship, self.aliens, self.bullets,
+            self.stats, self.screen, self.settings, self.fleet
+
+        )
+
+        for bullet in self.bullets.copy():
+            if bullet.rect.bottom < 0:
+                self.bullets.remove(bullet)
+
+    
+    def _update_screen(self):
+        self.screen.fill(self.settings.bg_color)
+        self.ship.draw_ship()
+
+        for alien in self.aliens:
+            alien.draw_alien()
+
+        for bullet in self.bullets:
+            bullet.draw_bullet()
+
+        pygame.display.flip()
+
+
+
+def check_bullet_alien_collisions(bullets, aliens, fleet):
     pygame.sprite.groupcollide(bullets, aliens, True, True)
 
     if len(aliens) == 0:
         bullets.empty()
-        create_fleet(screen, settings, aliens)
+        fleet.create_fleet()
 
-def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings):
+def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings, fleet):
     for alien in aliens:
         if (ship.rect.colliderect(alien.rect)
                 or alien.rect.bottom >= settings.screen_height):
@@ -45,71 +101,15 @@ def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings):
             ship.rect.midbottom = screen.get_rect().midbottom
             bullets.empty()
             aliens.empty()
-            create_fleet(screen, settings, aliens)
+            fleet.create_fleet()
             break
 
-if __name__ == '__main__':
-    pygame.init()
-    clock = pygame.time.Clock()
-    settings = Settings()
-    laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
-    screen = pygame.display.set_mode((settings.screen_width, settings.screen_height))
-    pygame.display.set_caption("Alien Invasion")
-    bg_color = settings.bg_color
-    ship = Ship(screen, settings)
-    stats = GameStats()
-    bullets = pygame.sprite.Group()
-    aliens = pygame.sprite.Group()
-
-    create_fleet(screen, settings, aliens)
-
-    while True:
-        screen.fill(bg_color)
-        ship.update()
-        ship.draw_ship()
-        update_fleet(aliens, settings)
-
-        for alien in aliens:
-            alien.draw_alien()
-        
-        bullets.update()
-        check_bullet_alien_collisions(bullets, aliens, screen, settings)
-        
-        check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings)
-
-        for bullet in bullets.copy():
-            if bullet.rect.bottom < 0:
-                bullets.remove(bullet)
 
 
-        for bullet in bullets:
-            bullet.draw_bullet()
+if __name__ == "__main__":
+    game = AlienInvasion()
+    game.run_game()
 
-        pygame.display.flip()
-        clock.tick(60)
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-                sys.exit()
-
-            elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_RIGHT:
-                    ship.moving_right = True
-                elif event.key == pygame.K_LEFT:
-                    ship.moving_left = True
-                elif event.key == pygame.K_SPACE:
-                    if len(bullets) < settings.bullets_allowed:
-                        bullets.add(Bullet(ship, screen, settings))
-                        laser_sound.play()
-
-
-
-
-            elif event.type == pygame.KEYUP:
-                if event.key == pygame.K_RIGHT:
-                    ship.moving_right = False                
-                elif event.key == pygame.K_LEFT:
-                    ship.moving_left = False
 
 
 
