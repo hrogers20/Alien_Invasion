@@ -6,6 +6,7 @@ from alien import Alien
 from alien_fleet import AlienFleet
 from game_stats import GameStats
 from settings import Settings
+from button import Button
 
 
 class AlienInvasion:
@@ -22,6 +23,7 @@ class AlienInvasion:
         self.fleet = AlienFleet(self.screen, self.settings)
         self.aliens = self.fleet.aliens
         self.stats = GameStats()
+        self.play_button = Button(self.screen)
         self.fleet.create_fleet()
         self.laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
     def run_game(self):
@@ -76,7 +78,9 @@ class AlienInvasion:
         for bullet in self.bullets:
             bullet.draw_bullet()
 
+        self.play_button.draw_button()
         pygame.display.flip()
+
 
 
 
@@ -110,8 +114,3 @@ if __name__ == "__main__":
     game = AlienInvasion()
     game.run_game()
 
-
-
-
-
-       
