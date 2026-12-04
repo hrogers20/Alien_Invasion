@@ -29,7 +29,10 @@ class AlienInvasion:
     def run_game(self):
         while True:
             self._check_events()
-            self._update_game()
+
+            if self.stats.game_active:
+                self._update_game()
+
             self._update_screen()
             self.clock.tick(60)
 
@@ -38,6 +41,10 @@ class AlienInvasion:
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                mouse_pos = pygame.mouse.get_pos()
+                if self.play_button.rect.collidepoint(mouse_pos):
+                    self.stats.game_active = True
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = True
@@ -78,7 +85,9 @@ class AlienInvasion:
         for bullet in self.bullets:
             bullet.draw_bullet()
 
-        self.play_button.draw_button()
+        if not self.stats.game_active:
+            self.play_button.draw_button()
+
         pygame.display.flip()
 
 
