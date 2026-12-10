@@ -44,7 +44,15 @@ class AlienInvasion:
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 mouse_pos = pygame.mouse.get_pos()
                 if self.play_button.rect.collidepoint(mouse_pos):
-                    self.stats.game_active = True
+                    if not self.stats.game_active:
+                        self.stats.reset_stats()
+                        self.bullets.empty()
+                        self.aliens.empty()
+                        self.fleet.create_fleet()
+                        self.ship.rect.midbottom = self.screen.get_rect().midbottom
+                        self.ship.moving_left = False
+                        self.ship.moving_right = False
+                        self.stats.game_active = True
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = True
@@ -108,8 +116,7 @@ def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings, 
             print("Lives left:", stats.ships_left)
 
             if stats.ships_left == 0:
-                pygame.quit()
-                sys.exit()
+                stats.game_active = False
 
             ship.rect.midbottom = screen.get_rect().midbottom
             bullets.empty()
