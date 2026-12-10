@@ -53,6 +53,7 @@ class AlienInvasion:
                         self.ship.moving_left = False
                         self.ship.moving_right = False
                         self.stats.game_active = True
+                        pygame.mouse.set_visible(False)
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = True
@@ -117,6 +118,7 @@ def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings, 
 
             if stats.ships_left == 0:
                 stats.game_active = False
+                pygame.mouse.set_visible(True)
 
             ship.rect.midbottom = screen.get_rect().midbottom
             bullets.empty()
