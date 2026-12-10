@@ -46,6 +46,7 @@ class AlienInvasion:
                 if self.play_button.rect.collidepoint(mouse_pos):
                     if not self.stats.game_active:
                         self.stats.reset_stats()
+                        self.settings.initialize_dynamic_settings()
                         self.bullets.empty()
                         self.aliens.empty()
                         self.fleet.create_fleet()
@@ -107,6 +108,7 @@ def check_bullet_alien_collisions(bullets, aliens, fleet):
 
     if len(aliens) == 0:
         bullets.empty()
+        fleet.settings.increase_speed()
         fleet.create_fleet()
 
 def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings, fleet):
