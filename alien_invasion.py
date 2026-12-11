@@ -63,9 +63,16 @@ class AlienInvasion:
                 elif event.key == pygame.K_LEFT:
                     self.ship.moving_left = True
                 elif event.key == pygame.K_SPACE:
-                    if len(self.bullets) < self.settings.bullets_allowed:
-                        self.bullets.add(Bullet(self.ship, self.screen, self.settings))
+                    if len(self.bullets) <= self.settings.bullets_allowed - 2:
+                        left_bullet = Bullet(self.ship, self.screen, self.settings)
+                        right_bullet = Bullet(self.ship, self.screen, self.settings)
+
+                        left_bullet.rect.x -= 15
+                        right_bullet.rect.x += 15
+
+                        self.bullets.add(left_bullet, right_bullet)
                         self.laser_sound.play()
+            
             elif event.type == pygame.KEYUP:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = False

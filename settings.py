@@ -6,7 +6,7 @@ class Settings:
         self.fleet_drop_speed = 10
         self.bullet_width = 3
         self.bullet_height = 15
-        self.bullets_allowed = 3
+        self.bullets_allowed = 6
         self.speedup_scale = 1.1
         self.initialize_dynamic_settings()
     
