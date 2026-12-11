@@ -1,7 +1,7 @@
 class GameStats:
     def __init__(self):
         self.ships_left = 3
-        self.game_active = False
+        self.game_active = True
         self.score = 0
         self.max_score = 0
         self.high_score = 0

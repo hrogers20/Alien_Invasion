@@ -8,11 +8,12 @@ class Settings:
         self.bullet_height = 15
         self.bullets_allowed = 3
         self.speedup_scale = 1.1
+        self.initialize_dynamic_settings()
     
     def initialize_dynamic_settings(self):
-        self.alien_speed = 2
+        self.alien_speed = 5
         self.bullet_speed = 10
-        self.ship_speed = 5
+        self.ship_speed = 2
 
     def increase_speed(self):
         self.alien_speed *= self.speedup_scale

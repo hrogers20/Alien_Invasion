@@ -18,7 +18,7 @@ class AlienInvasion:
         self.screen = pygame.display.set_mode(
             (self.settings.screen_width, self.settings.screen_height)
         )
-        pygame.display.set_caption("Alien Invasion")
+        pygame.display.set_caption("Alien Invasion - Track 1 Mechanics")
         self.ship = Ship(self.screen, self.settings)
         self.bullets = pygame.sprite.Group()
         self.fleet = AlienFleet(self.screen, self.settings)
@@ -73,22 +73,22 @@ class AlienInvasion:
                     self.ship.moving_left = False
     def _update_game(self):
         self.ship.update()
-        self.fleet.update_fleet()
+        #self.fleet.update_fleet()
         self.bullets.update()
         aliens_hit = check_bullet_alien_collisions(
             self.bullets, self.aliens, self.fleet, self.stats
         )
-        self.stats.score += aliens_hit * 50
-        if self.stats.score > self.stats.high_score:
-            self.stats.high_score = self.stats.score
-        if self.stats.score > self.stats.max_score:
-            self.stats.max_score = self.stats.score
+        #self.stats.score += aliens_hit * 50
+        #if self.stats.score > self.stats.high_score:
+        #    self.stats.high_score = self.stats.score
+        #if self.stats.score > self.stats.max_score:
+        #    self.stats.max_score = self.stats.score
         
-        check_ship_alien_collisions(
-            self.ship, self.aliens, self.bullets,
-            self.stats, self.screen, self.settings, self.fleet
+        #check_ship_alien_collisions(
+        #    self.ship, self.aliens, self.bullets,
+        #    self.stats, self.screen, self.settings, self.fleet
 
-        )
+        # )
 
         for bullet in self.bullets.copy():
             if bullet.rect.bottom < 0:
@@ -99,16 +99,16 @@ class AlienInvasion:
         self.screen.fill(self.settings.bg_color)
         self.ship.draw_ship()
 
-        for alien in self.aliens:
-            alien.draw_alien()
+        #for alien in self.aliens:
+        #   alien.draw_alien()
 
         for bullet in self.bullets:
             bullet.draw_bullet()
 
-        if not self.stats.game_active:
-            self.play_button.draw_button()
+        #if not self.stats.game_active:
+        #    self.play_button.draw_button()
         
-        self.scoreboard.draw_scoreboard()
+        #self.scoreboard.draw_scoreboard()
         pygame.display.flip()
 
 
