@@ -8,6 +8,12 @@ class Scoreboard:
         self.stats = stats
         self.font = pygame.font.SysFont(None, 36)
         self.text_color = (30, 30, 30)
+        self.ship_image = pygame.image.load(
+            "Assets/images/ship.png"
+        ).convert_alpha()
+        self.ship_image = pygame.transform.scale(
+            self.ship_image, (35, 35)
+        )
 
     def draw_scoreboard(self):
         score = self.font.render(
@@ -22,12 +28,11 @@ class Scoreboard:
         level = self.font.render(
             f"Level: {self.stats.level}", True, self.text_color
         )
-        lives = self.font.render(
-            f"Lives: {self.stats.ships_left}", True, self.text_color
-        )
 
-        self.screen.blit(lives, (20, 15))
         self.screen.blit(level, (20, 55))
+        for i in range(self.stats.ships_left):
+            x = 20 + i * 45
+            self.screen.blit(self.ship_image, (x, 15))
 
         high_rect = high_score.get_rect()
         high_rect.midtop = (self.screen.get_width() // 2, 15)
