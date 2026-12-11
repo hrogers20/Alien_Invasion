@@ -7,6 +7,7 @@ from alien_fleet import AlienFleet
 from game_stats import GameStats
 from settings import Settings
 from button import Button
+from scoreboard import Scoreboard
 
 
 class AlienInvasion:
@@ -23,6 +24,7 @@ class AlienInvasion:
         self.fleet = AlienFleet(self.screen, self.settings)
         self.aliens = self.fleet.aliens
         self.stats = GameStats()
+        self.scoreboard = Scoreboard(self.screen, self.stats)
         self.play_button = Button(self.screen)
         self.fleet.create_fleet()
         self.laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
@@ -73,7 +75,15 @@ class AlienInvasion:
         self.ship.update()
         self.fleet.update_fleet()
         self.bullets.update()
-        check_bullet_alien_collisions(self.bullets, self.aliens, self.fleet)
+        aliens_hit = check_bullet_alien_collisions(
+            self.bullets, self.aliens, self.fleet, self.stats
+        )
+        self.stats.score += aliens_hit * 50
+        if self.stats.score > self.stats.high_score:
+            self.stats.high_score = self.stats.score
+        if self.stats.score > self.stats.max_score:
+            self.stats.max_score = self.stats.score
+        
         check_ship_alien_collisions(
             self.ship, self.aliens, self.bullets,
             self.stats, self.screen, self.settings, self.fleet
@@ -97,19 +107,26 @@ class AlienInvasion:
 
         if not self.stats.game_active:
             self.play_button.draw_button()
-
+        
+        self.scoreboard.draw_scoreboard()
         pygame.display.flip()
 
 
 
 
-def check_bullet_alien_collisions(bullets, aliens, fleet):
-    pygame.sprite.groupcollide(bullets, aliens, True, True)
+def check_bullet_alien_collisions(bullets, aliens, fleet, stats):
+    collisions = pygame.sprite.groupcollide(
+        bullets, aliens, True, True
+    )
 
     if len(aliens) == 0:
         bullets.empty()
         fleet.settings.increase_speed()
         fleet.create_fleet()
+        stats.level += 1
+
+    return sum(len(hit_aliens) for hit_aliens in collisions.values())
+
 
 def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings, fleet):
     for alien in aliens:

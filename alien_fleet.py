@@ -14,7 +14,7 @@ class AlienFleet:
             for i in range(10):
                 alien = Alien(self.screen, self.settings)
                 alien.rect.x = 50 + i * 100
-                alien.rect.y = 50 + row * 80
+                alien.rect.y = 120 + row * 80
                 alien.x = float(alien.rect.x)
                 self.aliens.add(alien)
     
