@@ -21,6 +21,9 @@ class AlienInvasion:
         pygame.display.set_caption("Alien Invasion - Track 1 Mechanics")
         self.ship = Ship(self.screen, self.settings)
         self.bullets = pygame.sprite.Group()
+        self.rapid_fire = False
+        self.rapid_fire_start = 0
+        self.last_rapid_shot = 0
         self.fleet = AlienFleet(self.screen, self.settings)
         self.aliens = self.fleet.aliens
         self.stats = GameStats()
@@ -62,6 +65,9 @@ class AlienInvasion:
                     self.ship.moving_right = True
                 elif event.key == pygame.K_LEFT:
                     self.ship.moving_left = True
+                elif event.key == pygame.K_r:
+                    self.rapid_fire = True
+                    self.rapid_fire_start = pygame.time.get_ticks()
                 elif event.key == pygame.K_SPACE:
                     if len(self.bullets) <= self.settings.bullets_allowed - 2:
                         left_bullet = Bullet(self.ship, self.screen, self.settings)
@@ -71,6 +77,7 @@ class AlienInvasion:
                         right_bullet.rect.x += 15
 
                         self.bullets.add(left_bullet, right_bullet)
+                        self.last_rapid_shot = pygame.time.get_ticks()
                         self.laser_sound.play()
             
             elif event.type == pygame.KEYUP:
@@ -78,13 +85,29 @@ class AlienInvasion:
                     self.ship.moving_right = False
                 elif event.key == pygame.K_LEFT:
                     self.ship.moving_left = False
+    
     def _update_game(self):
         self.ship.update()
         #self.fleet.update_fleet()
         self.bullets.update()
-        aliens_hit = check_bullet_alien_collisions(
-            self.bullets, self.aliens, self.fleet, self.stats
-        )
+        
+        if self.rapid_fire:
+            if pygame.time.get_ticks() - self.rapid_fire_start >= 5000:
+                self.rapid_fire = False
+        if (self.rapid_fire
+                and pygame.time.get_ticks() - self.last_rapid_shot >= 200
+                and len(self.bullets) <= self.settings.bullets_allowed - 2):
+            left_bullet = Bullet(self.ship, self.screen, self.settings)
+            right_bullet = Bullet(self.ship, self.screen, self.settings)
+
+            left_bullet.rect.x -= 15
+            right_bullet.rect.x += 15
+
+            self.bullets.add(left_bullet, right_bullet)
+            self.last_rapid_shot = pygame.time.get_ticks()
+        #aliens_hit = check_bullet_alien_collisions(
+        #    self.bullets, self.aliens, self.fleet, self.stats
+        #)
         #self.stats.score += aliens_hit * 50
         #if self.stats.score > self.stats.high_score:
         #    self.stats.high_score = self.stats.score
