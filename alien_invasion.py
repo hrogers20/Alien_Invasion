@@ -1,7 +1,17 @@
+
+"""
+Program: Alien Invasion
+Author: Hannah Rogers
+Purpose: Runs the Alien Invasion game with custom zigzag alien
+         movement, double-shot bullets, and rapid-fire mechanics.
+Resources: Alien Invasion starter code provided for class.
+Date Updated: December 14, 2026
+"""
+
+
 from pathlib import Path
 import sys
 import pygame
-from pathlib import Path
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
@@ -13,7 +23,11 @@ from scoreboard import Scoreboard
 
 
 class AlienInvasion:
+    """Manage the Alien Invasion game and its custom mechanics."""
+
     def __init__(self):
+        """Initialize the game window, settings, sprites, and sound."""
+
         pygame.init()
         self.clock = pygame.time.Clock()
         self.settings = Settings()
@@ -37,6 +51,8 @@ class AlienInvasion:
         )
 
     def run_game(self):
+        """Run the main game loop and update the game screen."""
+
         while True:
             self._check_events()
 
@@ -47,6 +63,8 @@ class AlienInvasion:
             self.clock.tick(60)
 
     def _check_events(self):
+        """Handle keyboard, mouse, and game quit events."""
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -92,6 +110,8 @@ class AlienInvasion:
                     self.ship.moving_left = False
     
     def _update_game(self):
+        """Update the ship, alien fleet, bullets, and collisions."""
+
         self.ship.update()
         self.fleet.update_fleet()
         self.bullets.update()
@@ -131,6 +151,8 @@ class AlienInvasion:
 
     
     def _update_screen(self):
+        """Draw the game objects and refresh the display."""
+
         self.screen.fill(self.settings.bg_color)
         self.ship.draw_ship()
 
@@ -150,6 +172,8 @@ class AlienInvasion:
 
 
 def check_bullet_alien_collisions(bullets, aliens, fleet, stats):
+    """Handle bullet-alien collisions and create a new fleet when cleared."""
+
     collisions = pygame.sprite.groupcollide(
         bullets, aliens, True, True
     )
@@ -164,6 +188,8 @@ def check_bullet_alien_collisions(bullets, aliens, fleet, stats):
 
 
 def check_ship_alien_collisions(ship, aliens, bullets, stats, screen, settings, fleet):
+    """Handle ship collisions with aliens and update remaining lives."""
+
     for alien in aliens:
         if (ship.rect.colliderect(alien.rect)
                 or alien.rect.bottom >= settings.screen_height):
