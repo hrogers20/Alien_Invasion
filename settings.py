@@ -4,6 +4,7 @@ class Settings:
         self.screen_height = 800
         self.bg_color = (230, 230, 230)
         self.fleet_drop_speed = 10
+        self.zigzag_distance = 20
         self.bullet_width = 3
         self.bullet_height = 15
         self.bullets_allowed = 6

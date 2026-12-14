@@ -88,7 +88,7 @@ class AlienInvasion:
     
     def _update_game(self):
         self.ship.update()
-        #self.fleet.update_fleet()
+        self.fleet.update_fleet()
         self.bullets.update()
         
         if self.rapid_fire:
@@ -105,9 +105,9 @@ class AlienInvasion:
 
             self.bullets.add(left_bullet, right_bullet)
             self.last_rapid_shot = pygame.time.get_ticks()
-        #aliens_hit = check_bullet_alien_collisions(
-        #    self.bullets, self.aliens, self.fleet, self.stats
-        #)
+        aliens_hit = check_bullet_alien_collisions(
+            self.bullets, self.aliens, self.fleet, self.stats
+        )
         #self.stats.score += aliens_hit * 50
         #if self.stats.score > self.stats.high_score:
         #    self.stats.high_score = self.stats.score
@@ -129,8 +129,8 @@ class AlienInvasion:
         self.screen.fill(self.settings.bg_color)
         self.ship.draw_ship()
 
-        #for alien in self.aliens:
-        #   alien.draw_alien()
+        for alien in self.aliens:
+           alien.draw_alien()
 
         for bullet in self.bullets:
             bullet.draw_bullet()
