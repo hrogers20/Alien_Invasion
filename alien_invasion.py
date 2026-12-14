@@ -1,5 +1,7 @@
+from pathlib import Path
 import sys
 import pygame
+from pathlib import Path
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
@@ -30,7 +32,10 @@ class AlienInvasion:
         self.scoreboard = Scoreboard(self.screen, self.stats)
         self.play_button = Button(self.screen)
         self.fleet.create_fleet()
-        self.laser_sound = pygame.mixer.Sound("Assets/sound/laser.mp3")
+        self.laser_sound = pygame.mixer.Sound(
+            Path(__file__).resolve().parent / "Assets" / "sound" / "laser.mp3"
+        )
+
     def run_game(self):
         while True:
             self._check_events()
