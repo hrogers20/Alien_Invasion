@@ -133,17 +133,17 @@ class AlienInvasion:
         aliens_hit = check_bullet_alien_collisions(
             self.bullets, self.aliens, self.fleet, self.stats
         )
-        #self.stats.score += aliens_hit * 50
-        #if self.stats.score > self.stats.high_score:
-        #    self.stats.high_score = self.stats.score
-        #if self.stats.score > self.stats.max_score:
-        #    self.stats.max_score = self.stats.score
+        self.stats.score += aliens_hit * 50
+        if self.stats.score > self.stats.high_score:
+            self.stats.high_score = self.stats.score
+        if self.stats.score > self.stats.max_score:
+            self.stats.max_score = self.stats.score
         
-        #check_ship_alien_collisions(
-        #    self.ship, self.aliens, self.bullets,
-        #    self.stats, self.screen, self.settings, self.fleet
+        check_ship_alien_collisions(
+            self.ship, self.aliens, self.bullets,
+            self.stats, self.screen, self.settings, self.fleet
 
-        # )
+         )
 
         for bullet in self.bullets.copy():
             if bullet.rect.bottom < 0:
