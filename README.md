@@ -31,3 +31,7 @@ This makes the aliens more challenging to shoot.
 ### Milestone 2 Demo Video
 
 Milestone_2_Demo: [Watch Demo](https://youtu.be/CoVzxe_zt8Q)
+
+## Final_Project_Demo
+
+[Watch my Final Project Demo](https://youtu.be/g686TQlNKB8)
