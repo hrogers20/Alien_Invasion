@@ -165,7 +165,7 @@ class AlienInvasion:
         if not self.stats.game_active:
             self.play_button.draw_button()
         
-        self.scoreboard.draw_scoreboard()
+        self.scoreboard.draw_scoreboard(self.rapid_fire)
         pygame.display.flip()
 
 

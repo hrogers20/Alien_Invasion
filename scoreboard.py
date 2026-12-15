@@ -15,7 +15,7 @@ class Scoreboard:
             self.ship_image, (35, 35)
         )
 
-    def draw_scoreboard(self):
+    def draw_scoreboard(self, rapid_fire=False):
         score = self.font.render(
             f"Score: {self.stats.score}", True, self.text_color
         )
@@ -45,3 +45,13 @@ class Scoreboard:
         score_rect = score.get_rect()
         score_rect.topright = (self.screen.get_width() - 20, 55)
         self.screen.blit(score, score_rect)
+        
+        if rapid_fire:
+            fire_text = "Rapid Fire: ON"
+        else:
+            fire_text = "Rapid Fire: OFF"
+
+        rapid_fire_display = self.font.render(
+            fire_text, True, self.text_color
+        )
+        self.screen.blit(rapid_fire_display, (20, 90))
