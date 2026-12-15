@@ -1,21 +1,34 @@
-
+"""
+Program Name: Alien Invasion - Track 1
+Author: Hannah Rogers
+Purpose: Display scores, lives, level, and rapid fire status.
+Starter Code Links: [Insert original starter code link]
+Date Updated: 12/15/2026
+"""
 import pygame
+from pathlib import Path
 
 
 class Scoreboard:
+    """Display game statistics and rapid fire status."""
+    
     def __init__(self, screen, stats):
+        """Initialize the scoreboard, font, and ship image."""
+        
         self.screen = screen
         self.stats = stats
         self.font = pygame.font.SysFont(None, 36)
         self.text_color = (30, 30, 30)
         self.ship_image = pygame.image.load(
-            "Assets/images/ship.png"
+            Path("Assets") / "images" / "ship.png"
         ).convert_alpha()
         self.ship_image = pygame.transform.scale(
             self.ship_image, (35, 35)
         )
 
     def draw_scoreboard(self, rapid_fire=False):
+        """Draw scores, lives, level, and rapid fire status."""
+        
         score = self.font.render(
             f"Score: {self.stats.score}", True, self.text_color
         )

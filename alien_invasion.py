@@ -74,6 +74,9 @@ class AlienInvasion:
                 if self.play_button.rect.collidepoint(mouse_pos):
                     if not self.stats.game_active:
                         self.stats.reset_stats()
+                        self.rapid_fire = False
+                        self.rapid_fire_start = 0
+                        self.last_rapid_shot = 0
                         self.settings.initialize_dynamic_settings()
                         self.bullets.empty()
                         self.aliens.empty()
@@ -83,7 +86,7 @@ class AlienInvasion:
                         self.ship.moving_right = False
                         self.stats.game_active = True
                         pygame.mouse.set_visible(False)
-            elif event.type == pygame.KEYDOWN:
+            elif event.type == pygame.KEYDOWN and self.stats.game_active:
                 if event.key == pygame.K_RIGHT:
                     self.ship.moving_right = True
                 elif event.key == pygame.K_LEFT:
