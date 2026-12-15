@@ -162,10 +162,10 @@ class AlienInvasion:
         for bullet in self.bullets:
             bullet.draw_bullet()
 
-        #if not self.stats.game_active:
-        #    self.play_button.draw_button()
+        if not self.stats.game_active:
+            self.play_button.draw_button()
         
-        #self.scoreboard.draw_scoreboard()
+        self.scoreboard.draw_scoreboard()
         pygame.display.flip()
 
 
